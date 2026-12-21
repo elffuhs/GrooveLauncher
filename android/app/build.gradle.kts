@@ -8,12 +8,16 @@ plugins {
 
 // Helper function to get the short commit hash
 fun getGitCommitHash(): String {
-    val stdout = ByteArrayOutputStream()
-    exec {
-        commandLine("git", "rev-parse", "--short", "HEAD")
-        standardOutput = stdout
+    return try {
+        val stdout = ByteArrayOutputStream()
+        exec {
+            commandLine("git", "rev-parse", "--short", "HEAD")
+            standardOutput = stdout
+        }
+        stdout.toString().trim()
+    } catch (e: Exception) {
+        "unknown"
     }
-    return stdout.toString().trim()
 }
 
 val localProperties = Properties().apply {
@@ -139,7 +143,7 @@ android {
     }
     splits {
         abi {
-            isEnable = true
+            isEnable = !project.hasProperty("universalApk")
             reset()
             include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
             isUniversalApk = false

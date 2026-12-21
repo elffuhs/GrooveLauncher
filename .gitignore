@@ -138,7 +138,7 @@ dist
 
 # Uncompiled apps
 www/apps
-android/app/src/main/assets/*
+!android/app/src/main/assets/dist/
 android/.idea/deploymentTargetSelector.xml
 build-internal-apps.sh
 

@@ -175,6 +175,33 @@ jobs:
               echo "welcome.html not found at www/welcome.html"
             fi
           fi
+      - name: Regenerate Android assets
+        if: ${{ steps.version_vars.outputs.create_release == 'true' }}
+        run: npm run build:production
+
+      - name: Commit and Push Version Changes
+        if: ${{ steps.version_vars.outputs.create_release == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION_NAME="${{ steps.version_vars.outputs.version_name }}"
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+          # Pull latest changes to avoid push rejection
+          git pull origin main
+
+          # Add version files and compiled Android assets
+          git add package.json src/scripts/grooveMock.js android/app/build.gradle.kts android/app/src/main/assets
+
+          # Add welcome.html if it was updated
+          if [ -f "www/welcome.html.backup" ]; then
+            git add www/welcome.html
+          fi
+
+          git commit -m "Bump version to v${VERSION_NAME}" || echo "No changes to commit"
+          git push
+
       - name: Build Android APKs (WebView & GeckoView)
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
@@ -358,32 +385,6 @@ jobs:
             GrooveLauncher_v${{ steps.version_vars.outputs.version_name }}_WebView_*.apk
             GrooveLauncher.aab
           retention-days: 30
-          
-      - name: Commit and Push Version Changes
-        if: ${{ steps.version_vars.outputs.create_release == 'true' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          VERSION_NAME="${{ steps.version_vars.outputs.version_name }}"
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          
-          # Configure git to use the token for authentication
-          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/groovelauncher/GrooveLauncher.git
-          
-          # Pull latest changes to avoid push rejection
-          git pull origin main
-          
-          # Add version files
-          git add package.json src/scripts/grooveMock.js android/app/build.gradle.kts
-          
-          # Add welcome.html if it was updated
-          if [ -f "www/welcome.html.backup" ]; then
-            git add www/welcome.html
-          fi
-          
-          git commit -m "Bump version to v${VERSION_NAME}" || echo "No changes to commit"
-          git push
           
       - name: Summary
         run: |

@@ -67,18 +67,11 @@ public class DefaultApps {
     }
 
     public static String getDefaultStoreAppPackageName(Context context) {
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(android.net.Uri.parse("market://details?id=dummy"));
-
-        PackageManager packageManager = context.getPackageManager();
-        List<ResolveInfo> resolveInfos = packageManager.queryIntentActivities(intent, 0);
-
-        if (!resolveInfos.isEmpty()) {
-            ResolveInfo resolveInfo = resolveInfos.get(0);
-            String packageName = resolveInfo.activityInfo.packageName;
-            return packageName;
+        try {
+            return context.getPackageManager().getApplicationInfo("org.fdroid.fdroid", 0).packageName;
+        } catch (PackageManager.NameNotFoundException e) {
+            return "Unknown";
         }
-        return "Unknown";
     }
 
     public static String getDefaultContactsAppPackageName(Context context) {

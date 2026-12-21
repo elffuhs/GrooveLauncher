@@ -7,9 +7,10 @@ class Locale {
   }
 }
 const files = ["colors", "common", "readme", "settings", "welcome"]
-function remoteFiles(locale = "en-US") {
-  const mainURL = `https://raw.githubusercontent.com/groovelauncher/GrooveLauncherLocalization/refs/heads/main/languages/${locale}`
-  return Object.fromEntries(files.map(file => [file, `${mainURL}/${file}.json`]))
+function bundledFiles(locale = "en-US") {
+  if (locale !== "en-US") return {}
+  const base = window.location.pathname.includes("/apps/") ? "../../" : "./"
+  return Object.fromEntries(files.map(file => [file, new URL(`${base}assets/defaultlocales/${file}.json`, window.location.href).href]))
 }
 const localeNames = {
   "key": { name: "DebugKey", nativeName: "DebugKey" },
@@ -36,108 +37,41 @@ const localeNames = {
   "es-ES": { name: "Spanish (Spain)", nativeName: "Español (España)" },
   "uk": { name: "Ukranian", nativeName: "Українська" }
 }
-window.remoteFiles = remoteFiles;
+window.bundledFiles = bundledFiles;
+const bundledEnglish = {
+  languageId: "en-US",
+  translationProgress: 100,
+  approvalProgress: 100,
+  language: {
+    id: "en-US",
+    name: "English, United States",
+    editorCode: "enus",
+    twoLettersCode: "en",
+    threeLettersCode: "eng",
+    locale: "en-US",
+    androidCode: "en-US",
+    pluralCategoryNames: ["one", "other"],
+    pluralRules: "(n != 1)",
+    pluralExamples: ["1", "0, 2-999; 1.2, 2.07..."],
+    textDirection: "ltr",
+    dialectOf: "en"
+  }
+};
 const localization = {
-  setLanguage: (languageId) => {
-    //localeStore.setLocale(languageId);
-  },
-  getAllLanguages: (() => {
-    let lastCall = 0;
-    const debounceTime = 10000; // 10 second debounce
-    let cachedResult = null;
-
-    return async () => {
-      const now = Date.now();
-      if (cachedResult && now - lastCall < debounceTime) {
-        //console.log("Returning cached result")
-        return cachedResult;
-      }
-      //console.log("Returning new result")
-      const projectId = 737627;
-      try {
-        const response = await fetch(`https://api.crowdin.com/api/v2/projects/${projectId}/languages/progress?limit=100`, {
-          method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${(window["BuildConfig"] || window.parent["BuildConfig"])["CAK"]()}`,
-            'Content-Type': 'application/json'
-          }
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const data = (await response.json())["data"];
-        cachedResult = Object.fromEntries(data.map(e => [e.data.languageId, e.data]));
-        cachedResult["en-US"] = {
-          "languageId": "en-US",
-          "translationProgress": 100,
-          "approvalProgress": 100,
-          "language": {
-            "id": "en-US",
-            "name": "English, United States",
-            "editorCode": "enus",
-            "twoLettersCode": "en",
-            "threeLettersCode": "eng",
-            "locale": "en-US",
-            "androidCode": "en-US",
-            "pluralCategoryNames": [
-              "one",
-              "other"
-            ],
-            "pluralRules": "(n != 1)",
-            "pluralExamples": [
-              "1",
-              "0, 2-999; 1.2, 2.07..."
-            ],
-            "textDirection": "ltr",
-            "dialectOf": "en"
-          }
-        }
-        lastCall = now;
-        return cachedResult;
-
-      } catch (error) {
-        console.error('Error fetching languages:', error);
-        return {}; // Return empty object if request fails
-      }
-    };
-  })(),
+  setLanguage: () => {},
+  getAllLanguages: async () => ({ "en-US": bundledEnglish }),
   getLanguage: async (languageId) => {
-    const baseUrl = 'https://raw.githubusercontent.com/groovelauncher/GrooveLauncherLocalization/main/languages';
-    const files = ['colors', 'common', 'readme', 'settings', 'welcome'];
-    const languageData = {};
-
-    try {
-      // Fetch all files in parallel
-      const responses = await Promise.all(
-        files.map(file =>
-          fetch(`${baseUrl}/${languageId}/${file}.json`)
-            .then(response => {
-              if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-              }
-              return response.json();
-            })
-            .catch(error => {
-              console.warn(`Failed to fetch ${file}.json for ${languageId}:`, error);
-              return null;
-            })
-        )
-      );
-
-      // Combine all successful responses into languageData
-      responses.forEach((data, index) => {
-        if (data) {
-          languageData[files[index]] = data;
-        }
-      });
-
-      return languageData;
-    } catch (error) {
-      console.error('Error fetching language data:', error);
-      return null;
-    }
+    if (languageId !== "en-US") return null
+    const languageData = {}
+    const responses = await Promise.all(
+      Object.entries(bundledFiles(languageId)).map(async ([key, url]) => {
+        const response = await fetch(url)
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
+        return [key, await response.json()]
+      })
+    )
+    responses.forEach(([key, data]) => languageData[key] = data)
+    return languageData
   }
 }
 class LocaleManager {
@@ -162,7 +96,7 @@ class LocaleManager {
   }
   async getAvailableLocales(refresh = false, debug = false) {
     const localesData = window._i18n.availableLocales || {};
-    if (refresh || !localesData.userLocales.length) {
+    if (refresh || !Object.keys(localesData.userLocales).length) {
       const allLocales = (await localization.getAllLanguages()) || {};
       window._i18n.availableLocales.userLocales = allLocales
     }
@@ -195,56 +129,28 @@ class LocaleManager {
   }
   async init(force = false, fallback = false) {
     try {
-      const loadingLocale = (window._i18n.availableLocales['debug-locales'] || []).includes(window._i18n.currentLocale)
-        ? 'en-US'
-        : window._i18n.currentLocale;
+      if (window != window.parent && window.parent._i18n) {
+        window._i18n.translations = window.parent._i18n.translations;
+        window._i18n.defaultTranslations = window.parent._i18n.defaultTranslations;
+      } else {
+        const bundledTranslations = await localization.getLanguage("en-US");
+        if (!bundledTranslations) throw new Error("Bundled English translations are unavailable");
+        window._i18n.defaultTranslations = bundledTranslations;
 
-      if (force || Object.keys(window._i18n.translations).length === 0) {
-        //
-        // Try loading default locales
-        if (window != window.parent && window.parent["_i18n"]) {
-          window._i18n.translations = window.parent._i18n.translations
-          window._i18n.defaultTranslations = window.parent._i18ndefaultTranslations
-
-        } else {
-          const defaultTranslations = {};
-          window._i18n.defaultTranslations = {}
-          await Promise.all(files.map(async (file) => {
-            try {
-              const response = await fetch(`./assets/defaultlocales/${file}.json`);
-              if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-              defaultTranslations[file] = await response.json();
-              window._i18n.defaultTranslations[file] = defaultTranslations[file]
-            } catch (error) {
-              console.error(`Failed to load default locale file ${file}:`, error);
-            }
-          }));
-
-          if (Object.keys(defaultTranslations).length === 0) {
-            throw new Error('Failed to load translations and default locales');
-          }
-
-          //window._i18n.translations = defaultTranslations;
-          //localStorage.setItem('language', "en-US");
-
-          //localeStore.setLocaleJSON(defaultTranslations);
-
-          //
-
-          const translations = await localeStore.getLocaleJSON();
-          if (!translations) localStorage.setItem('language', "en-US");
-          window._i18n.translations = Object.assign(defaultTranslations, translations || {});
-        }
-
-        //console.log("tyküledim")
+        const isDebugLocale = window._i18n.availableLocales.debugLocales.includes(window._i18n.currentLocale);
+        if (!isDebugLocale) window._i18n.currentLocale = "en-US";
+        window._i18n.translations = isDebugLocale
+          ? await localeStore.getLocaleJSON() || bundledTranslations
+          : bundledTranslations;
+        localStorage.setItem("language", window._i18n.currentLocale);
       }
     } catch (err) {
-      if (fallback) {
-        console.error('Failed to load translations, falling back to English:', err);
-        window._i18n.currentLocale = 'en-US';
-        await this.init(true);
+      if (fallback && window._i18n.currentLocale !== "en-US") {
+        window._i18n.currentLocale = "en-US";
+        await this.init(true, true);
+        return;
       }
-      console.error('Failed to load translations:', err);
+      console.error("Failed to load bundled translations:", err);
       throw err;
     }
     window.dispatchEvent(new CustomEvent("localeLoaded"));
@@ -417,117 +323,56 @@ class LocaleManager {
   }
 
   async setLocale(locale, progressCallback = null) {
-    if (window._i18n.availableLocales.userLocales.length === 0) {
-      await this.getAvailableLocales(true, true);
-    }
-    if (!(window._i18n.availableLocales.debugLocales.includes(locale) || Object.keys(window._i18n.availableLocales.userLocales).includes(locale))) {
+    await this.getAvailableLocales(true, true);
+    const availableLocales = Object.keys(window._i18n.availableLocales.userLocales);
+    if (!window._i18n.availableLocales.debugLocales.includes(locale) && !availableLocales.includes(locale)) {
       if (progressCallback) {
-        progressCallback({
+        await progressCallback({
           status: 'error',
           error: `Invalid locale: ${locale}`,
-          availableLocales: Object.keys(window._i18n.availableLocales.userLocales).concat(window._i18n.availableLocales.debugLocales)
+          availableLocales: availableLocales.concat(window._i18n.availableLocales.debugLocales)
         });
       }
       return false;
     }
 
-    if (Object.keys(window._i18n.availableLocales.userLocales).includes(locale)) {
-      const files = remoteFiles(locale);
-      let downloadedFiles = 0;
-      const totalFiles = Object.keys(files).length;
-
-      for (const [key, url] of Object.entries(files)) {
-        try {
-          const response = await fetch(url);
-          if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-          const totalBytes = response.headers.get('content-length');
-          const reader = response.body.getReader();
-          let receivedBytes = 0;
-          let chunks = [];
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            chunks.push(value);
-            receivedBytes += value.length;
-
-            // Calculate progress
-            const fileProgress = totalBytes ?
-              Math.min(100, Math.round((receivedBytes / parseInt(totalBytes)) * 100)) :
-              0;
-
-            const currentFileContribution = totalBytes ?
-              Math.min(1, receivedBytes / parseInt(totalBytes)) / totalFiles :
-              0;
-            const completedFilesContribution = downloadedFiles / totalFiles;
-            const totalProgress = Math.min(100, Math.round((completedFilesContribution + currentFileContribution) * 100));
-
-            if (progressCallback) {
-              progressCallback({
-                status: 'downloading',
-                totalProgress,
-                fileProgress,
-                file: key,
-                currentFile: downloadedFiles + 1,
-                totalFiles
-              });
-            }
-          }
-
-          // Combine chunks and parse JSON
-          const data = JSON.parse(new TextDecoder().decode(
-            new Uint8Array(chunks.reduce((acc, chunk) => [...acc, ...chunk], []))
-          ));
-
-          window._i18n.translations[key] = data;
-          if (window.parent != window) window.parent._i18n.translations[key] = data;
-
-          downloadedFiles++;
-
-        } catch (error) {
-          if (progressCallback) {
-            progressCallback({
-              status: 'error',
-              error: `Failed to download ${key}: ${error.message}`,
-              file: key,
-              currentFile: downloadedFiles + 1,
-              totalFiles
-            });
-          }
-          console.error(`Failed to download ${key}:`, error);
-          return false;
-        }
+    try {
+      if (locale === "en-US") {
+        const bundledTranslations = await localization.getLanguage(locale);
+        if (!bundledTranslations) throw new Error("Bundled English translations are unavailable");
+        window._i18n.translations = bundledTranslations;
+        window._i18n.defaultTranslations = bundledTranslations;
+      } else {
+        if (!window._i18n.defaultTranslations) await this.init(true);
+        window._i18n.translations = window._i18n.defaultTranslations;
       }
+
+      await localeStore.setLocaleJSON(window._i18n.translations);
+      window._i18n.currentLocale = locale;
+      if (window.parent != window && window.parent._i18n) {
+        window.parent._i18n.translations = window._i18n.translations;
+        window.parent._i18n.defaultTranslations = window._i18n.defaultTranslations;
+        window.parent._i18n.currentLocale = locale;
+      }
+
+      const isRTL = i18n.isRTL(locale);
+      window.parent.GrooveBoard?.backendMethods?.setTextDirection(isRTL ? "rtl" : "ltr");
+      localStorage.setItem('language', locale);
+      this.translateDOM();
+
+      if (progressCallback) {
+        await progressCallback({ status: 'complete', locale });
+      }
+      window.dispatchEvent(new CustomEvent('localeChanged'));
+      if (window.parent != window) window.parent.dispatchEvent(new CustomEvent('localeChanged'));
+      return true;
+    } catch (error) {
+      if (progressCallback) {
+        await progressCallback({ status: 'error', error: error.message });
+      }
+      console.error(`Failed to apply locale ${locale}:`, error);
+      return false;
     }
-    //console.log(window._i18n.translations)
-    localeStore.setLocaleJSON(window._i18n.translations);
-    window._i18n.currentLocale = locale;
-    if (window.parent != window) window.parent._i18n.currentLocale = locale;
-
-    // Set RTL if needed
-    let isRTL = i18n.isRTL(locale);
-    window.parent.GrooveBoard?.backendMethods?.setTextDirection(isRTL ? "rtl" : "ltr");
-
-
-    localStorage.setItem('language', locale);
-    await this.init();
-    this.translateDOM();
-
-    if (progressCallback) {
-      await progressCallback({
-        status: 'complete',
-        locale: locale
-      });
-
-    }
-
-    //console.log('Locale dispatch event:', window._i18n.currentLocale);
-    window.dispatchEvent(new CustomEvent('localeChanged'));
-    if (window.parent != window) window.parent.dispatchEvent(new CustomEvent('localeChanged'));
-
-    return true;
   }
 
   getLocale() {

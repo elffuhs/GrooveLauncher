@@ -1,4 +1,4 @@
-<strong>Groove Launcher</strong> is a metro-styled launcher designed for a customizable and sleek user experience. Users can personalize their launcher by adjusting tile sizes, changing tile positions, customizing the color theme, and setting their favorite wallpapers.
+<strong>GrooveLauncher2</strong> is a metro-styled launcher designed for a customizable and sleek user experience. Users can personalize their launcher by adjusting tile sizes, changing tile positions, customizing the color theme, and setting their favorite wallpapers.
 
 <ul>
   <li><strong>Metro-Style Interface:</strong> A clean & modern design inspired by Windows Phone 8.</li>

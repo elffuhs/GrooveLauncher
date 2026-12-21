@@ -470,19 +470,7 @@ function createContextMenu(ell) {
         backendMethods.homeConfiguration.save()
     }
     entries[window.i18n.t("common.app_menu.uninstall")] = () => {
-        if (GrooveBoard.backendMethods.packageManagerProvider.get() == 0) {
-            Groove.uninstallApp(packageName, 0);
-        } else {
-            parent.GrooveBoard.alert(
-                window.i18n.t("common.alerts.uninstall.title"),
-                window.i18n.t("common.alerts.uninstall.message"),
-                [{
-                    title: window.i18n.t("common.actions.yes"), style: "default", inline: true, action: () => {
-                        Groove.uninstallApp(packageName, GrooveBoard.backendMethods.packageManagerProvider.get());
-                    }
-                }, { title: window.i18n.t("common.actions.no"), style: "default", inline: true, action: () => { } }]
-            );
-        }
+        Groove.uninstallApp(packageName);
     }*/
     const el = GrooveElements.wContextMenu(ell, entries);
     document.querySelector("body").appendChild(el);

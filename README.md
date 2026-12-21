@@ -1,8 +1,8 @@
 <div align="center">
   <img src="www/assets/navbar/b2.png" width="120">
-  <h1>Groove Launcher</h1>
+  <h1>GrooveLauncher2</h1>
   <p>A groovy personalized home screen experience</p>
-  <img alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/groovelauncher/GrooveLauncher/total?style=for-the-badge&label=Total%20Downloads">
+  [Get it on F-Droid](https://f-droid.org/packages/org.groovelauncher2/)
 
 </div>
 
@@ -11,7 +11,7 @@
 **[NEW! Get Themes For Groove Tweaks](THEMES.MD)** <!-- omit in toc -->
 ---
 
-**Groove Launcher** is a metro-styled launcher that brings a sleek, customizable, and personal touch to your home screen.  
+**GrooveLauncher2** is a metro-styled launcher that brings a sleek, customizable, and personal touch to your home screen.
 
 ## Table of Contents <!-- omit in toc -->
 - [Features](#features)
@@ -54,7 +54,7 @@
 
 ## Getting Started  
 
-Groove Launcher makes personalization easy!  
+GrooveLauncher2 makes personalization easy!
 
 1. **Arrange Tiles**: Drag and drop tiles to arrange them however you like. Long-press tiles to resize them.  
 2. **Find Apps**: Swipe left to see your full app list.  
@@ -64,7 +64,9 @@ Want to go even further? Check out **Groove Tweaks** to apply custom CSS themes!
 
 ## Download
 
-You can download the latest prebuilt APK from the [Releases](https://github.com/groovelauncher/GrooveLauncher/releases) section.
+GrooveLauncher2 is prepared for the F-Droid app store. The package ID is `org.groovelauncher2`.
+
+- [F-Droid package page](https://f-droid.org/packages/org.groovelauncher2/)
 
 ## Build Instructions
 
@@ -73,24 +75,24 @@ If you prefer to build the app yourself:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/groovelauncher/GrooveLauncher.git
+   git clone https://github.com/elffuhs/GrooveLauncher.git
    ```
 
 2. Navigate to the project directory and install dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Choose your build option:
 
    **For Android:**
    ```bash
-   npm run build:android    # Builds and installs on connected device
+   npm run build:android:release # Builds unsigned APK and AAB artifacts
    # OR
-   npm run build:production # Builds project only
+   npm run debug:android         # Builds and installs a debug APK
    ```
-   Then open `./android` in Android Studio to compile and run.
+   Then open `./android` in Android Studio to compile and run. The release artifacts are intentionally unsigned; sign them with the upload key used for F-Droid.
 
    **For Web Testing:**
    ```bash
@@ -102,7 +104,7 @@ If you prefer to build the app yourself:
 ## Groove Tweaks
 ### Installing Styles
 
-There are two ways to install themes in Groove Launcher:
+There are two ways to install themes in GrooveLauncher2:
 
 1. **Via Groove Tweaks:**
     - Open Groove Tweaks
@@ -145,7 +147,7 @@ Only the `title` field is mandatory in style definition. Other fields are option
 /* title: Neon Groove Theme */
 /* author: [Example User](https://github.com/example) */
 /* icon: https://example.com/neon-icon.png */
-/* description: Weird ahh theme for Groove Launcher */
+/* description: Weird ahh theme for GrooveLauncher2 */
 
 #app {
    background: #0a0a0a;
@@ -171,11 +173,11 @@ Example:
 groove:?installStyle=https%3A%2F%2Fexample.com%2Fstyle.css
 ```
 
-Note: Groove links only work with Groove Launcher 0.5.5 and up (0.5.4 has a bug that prevents style loading).
+Note: Groove links require a GrooveLauncher2 build with theme installation support.
 
 ## Contributing
 
-Contributions are most welcome! Feel free to submit issues and pull requests to help improve **Groove Launcher**.
+Contributions are most welcome! Feel free to submit issues and pull requests to help improve **GrooveLauncher2**.
 
 1. Fork the repository.
 2. Create a new branch for your feature or bugfix.

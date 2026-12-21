@@ -194,7 +194,6 @@ appListSearch.on("input", _.debounce(function (e) {
 
 }, 150))
 $("div.app-search-search-store").on("flowClick", () => {
-    //window.open("https://play.google.com/store/search?q=" + appListSearch[0].value, "_blank")
     Groove.searchStore(appListSearch[0].value)
 })
 

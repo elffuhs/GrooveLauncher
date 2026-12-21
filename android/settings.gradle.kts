@@ -8,7 +8,6 @@ pluginManagement {
             }
         }
         mavenCentral()
-        maven("https://maven.mozilla.org/maven2/")
         gradlePluginPortal()
     }
 }
@@ -17,11 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven("https://maven.mozilla.org/maven2/")
     }
 }
 
-rootProject.name = "Groove Launcher"
+rootProject.name = "GrooveLauncher2"
 include(":app")
-include(":GravyServices")
-include(":gravyservicestest")

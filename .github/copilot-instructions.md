@@ -1,13 +1,13 @@
-# Groove Launcher
+# GrooveLauncher2
 
-Groove Launcher is a metro-styled Android launcher application with a web-based UI built using Node.js, webpack, and SASS. The project includes both a hybrid web interface and an Android application that packages the web assets for mobile deployment.
+GrooveLauncher2 is a metro-styled Android launcher application with a web-based UI built using Node.js, webpack, and SASS. The project includes both a hybrid web interface and an Android application that packages the web assets for mobile deployment.
 
 Always reference these instructions first and fallback to search or bash commands only when you encounter unexpected information that does not match the info here.
 
 ## Working Effectively
 
 Bootstrap, build, and test the repository:
-- `npm install` -- takes 60 seconds. NEVER CANCEL. Set timeout to 90+ seconds.
+- `npm ci` -- takes 60 seconds. NEVER CANCEL. Set timeout to 90+ seconds.
 - `npm run build` -- takes 30 seconds. NEVER CANCEL. Set timeout to 60+ seconds.
 - `npm run build:production` -- takes 45-55 seconds with minification. NEVER CANCEL. Set timeout to 120+ seconds.
 
@@ -33,7 +33,7 @@ Production builds (for Android release):
 - Use web testing instead: `npm run debug:web`
 
 Android commands (only work with proper SDK setup):
-- `npm run build:android` -- Build APK (requires Android SDK)
+- `npm run build:android:release` -- Build unsigned APK and AAB artifacts (requires Android SDK)
 - `npm run debug:android` -- Build and install debug APK on connected device
 
 ## Validation
@@ -41,7 +41,7 @@ Android commands (only work with proper SDK setup):
 **CRITICAL**: Always test your changes by running the web application and exercising complete user scenarios.
 
 ### Essential Validation Steps
-1. **Bootstrap and Build**: Run `npm install && npm run build` to ensure clean build
+1. **Bootstrap and Build**: Run `npm ci && npm run build` to ensure clean build
 2. **Start Web Server**: Run `npm run debug:web` and verify server starts on port 8080
 3. **Test Application Launch**: Open `http://localhost:8080/www/` and verify application loads
 4. **Complete Setup Wizard**: Click through the entire welcome/setup process:
@@ -129,7 +129,7 @@ Each app in `src/apps/` follows this pattern:
 **NEVER CANCEL BUILDS**: Build processes may take 30-90 seconds. Canceling builds mid-process can corrupt the build state.
 
 **TIMEOUT REQUIREMENTS**:
-- `npm install`: Set 90+ second timeout
+- `npm ci`: Set 90+ second timeout
 - `npm run build`: Set 60+ second timeout  
 - `npm run build:production`: Set 120+ second timeout
 - `npm run debug:web`: No timeout needed (runs continuously)
@@ -142,7 +142,7 @@ Each app in `src/apps/` follows this pattern:
 ## Known Issues and Limitations
 
 - Android builds only work with full Android SDK setup
-- Some locale/translation features may show errors in web mode (expected)
+- Android builds include the bundled English translations; additional locales require bundling new assets
 - SASS deprecation warnings during build (non-blocking, expected)
 - Live tiles may not show real data in web mode (uses mock data)
 - Internal apps (Tweaks, Settings) may have limited functionality in web mode

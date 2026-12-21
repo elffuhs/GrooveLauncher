@@ -1,0 +1,1 @@
+GrooveLauncher2 is the F-Droid edition of the metro-style launcher. This release uses the system WebView, bundles English translations, removes root and Shizuku package-manager integrations, and replaces in-app update checks with the F-Droid listing.

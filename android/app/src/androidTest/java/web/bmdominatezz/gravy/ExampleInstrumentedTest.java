@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("web.bmdominatezz.gravy", appContext.getPackageName());
+        assertEquals("org.groovelauncher2", appContext.getPackageName());
     }
 }

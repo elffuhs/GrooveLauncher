@@ -1,5 +1,5 @@
 {
-  "name": "groovelauncher",
+  "name": "groovelauncher2",
   "version": "0.7.0-beta",
   "main": "index.js",
   "scripts": {
@@ -16,13 +16,9 @@
     "build:internal-apps": "node ./scripts/build-internal-apps.js",
     "build:production": "rimraf android/app/src/main/assets/* && npx webpack --env production && npx sass --no-source-map --style=compressed src/styles.scss www/dist/styles.css && node ./scripts/build-internal-apps.js --production && npm run build:android-assets && echo Compilation completed.",
     "build:debug": "rimraf android/app/src/main/assets/* && npx webpack && npx sass --no-source-map src/styles.scss www/dist/styles.css && node ./scripts/build-internal-apps.js && npm run build:android-assets && echo Compilation completed.",
-    "build:android": "cd android && ./gradlew assembleRelease && cd ..",
-    "build:android:nightly:webview": "npm run build:production && cd android && ./gradlew assembleNightlyRelease -Pandroid.injected.signing.store.file=app/keystore.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=key0 -Pandroid.injected.signing.key.password=$KEY_PASSWORD -Pandroid.injected.flavor=nightly && cd ..",
-    "build:android:nightly:geckoview": "npm run build:production && cd android && ./gradlew assembleNightlyGeckoViewRelease -Pandroid.injected.signing.store.file=app/keystore.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=key0 -Pandroid.injected.signing.key.password=$KEY_PASSWORD && cd ..",
-    "build:android:nightly": "npm run build:android:nightly:webview && npm run build:android:nightly:geckoview",
-    "build:android:release": "npm run build:production && cd android && ./gradlew :app:bundleRelease :app:assembleRelease -Pandroid.injected.signing.store.file=app/keystore.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=key0 -Pandroid.injected.signing.key.password=$KEY_PASSWORD && cd ..",
-    "debug:android": "npm run build:debug && cd android && ./gradlew assembleDebugFlavor && cd .. && adb install android/app/build/outputs/apk/debugFlavor/debug/app-debugFlavor-arm64-v8a-debug.apk && adb shell am start -n web.bmdominatezz.gravy.debug/web.bmdominatezz.gravy.MainActivity",
-    "debug:android:geckoview": "npm run build:debug && cd android && ./gradlew assembleDebugFlavorGeckoView && cd .. && adb install android/app/build/outputs/apk/debugFlavorGeckoView/debug/app-debugFlavorGeckoView-debug.apk && adb shell am start -n web.bmdominatezz.gravy.debug.geckoview/web.bmdominatezz.gravy.MainActivity",
+    "build:android": "npm run build:production && cd android && ./gradlew :app:assembleRelease && cd ..",
+    "build:android:release": "npm run build:production && cd android && ./gradlew :app:assembleRelease :app:bundleRelease && cd ..",
+    "debug:android": "npm run build:debug && cd android && ./gradlew :app:assembleDebug && cd .. && adb install -r android/app/build/outputs/apk/debug/app-debug.apk && adb shell am start -n org.groovelauncher2/web.bmdominatezz.gravy.MainActivity",
     "debug:web": "npx concurrently \"npm run build-watch:web\" \"npx live-server --port=8080 --watch=www\""
   },
   "author": "berkaytumal",

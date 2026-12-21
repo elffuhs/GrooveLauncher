@@ -3,7 +3,8 @@ const path = require('path');
 
 const androidAssetsPath = 'android/app/src/main/assets';
 const wwwPath = 'www';
-const excludedFolders = ['mock'];
+const excludedFolders = ['mock', 'theme-editor'];
+const excludedFiles = ['groove-launcher-mock.html', 'dist/mock.js', 'dist/mock.js.LICENSE.txt', 'dist/themeEditor.js', 'dist/themeEditor.js.LICENSE.txt'];
 
 async function buildAndroid() {
     try {
@@ -34,8 +35,11 @@ function copyFolderRecursive(source, target) {
         const sourcePath = path.join(source, file);
         const targetPath = path.join(target, file);
 
-        // Skip excluded folders
         if (excludedFolders.includes(file) && fs.statSync(sourcePath).isDirectory()) {
+            return;
+        }
+        const relativePath = path.relative(wwwPath, sourcePath).split(path.sep).join('/');
+        if (excludedFiles.includes(relativePath) && fs.statSync(sourcePath).isFile()) {
             return;
         }
 

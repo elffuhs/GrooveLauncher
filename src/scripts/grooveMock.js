@@ -34,7 +34,7 @@ class GrooveMock {
                 const data = await response.json();
 
                 this.#retrievedApps = data.apps
-                    .filter(app => app.packageName !== 'web.bmdominatezz.gravy' && app.packageName !== 'web.bmdominatezz.gravy.nightly')
+                    .filter(app => app.packageName !== 'org.groovelauncher2')
                     .map(app => ({
                         packageName: app.packageName,
                         label: app.label,
@@ -128,7 +128,7 @@ class GrooveMock {
         console.log("setNavigationBarAppearance:", option)
     }
     searchStore(appName) {
-        console.log("searchStore:", appName)
+        window.open("https://f-droid.org/search?q=" + encodeURIComponent(appName), "_blank")
     }
     setUIScale(scale) {
         console.log("setUIScale:", scale * 100 + "%")
@@ -138,7 +138,7 @@ class GrooveMock {
     }
     getAppVersion() {
         // VERSIONNAME START
-        return "0.5.5-beta.5"
+        return "0.7.0-beta"
         // VERSIONNAME END
     }
     getWebViewVersion() {
@@ -147,15 +147,13 @@ class GrooveMock {
         return versionName + " (code: " + versionCode + ")";
 
     }
-    isDeviceRooted() { return "false" }
-    isShizukuAvailable() { return "true" }
     getDefaultApps() {
         return JSON.stringify({
             "phoneApp": "com.google.android.dialer",
             "messageApp": "com.google.android.apps.messaging",
             "browserApp": "com.android.chrome",
             "mailApp": "com.google.android.gm",
-            "storeApp": "com.android.vending",
+            "storeApp": "org.fdroid.fdroid",
             "contactsApp": "com.google.android.contacts",
             "musicApp": "com.google.android.apps.youtube.music",
             "galleryApp": "com.google.android.apps.photos"
@@ -437,7 +435,7 @@ setTimeout(() => {
         postTime: new Date().getTime(),
         packageName: "com.spotify.music",
         song: {
-            albumCover: "https://picsum.photos/200",
+            albumCover: "./assets/metrocult.jpg",
             albumName: "Random Album",
             artist: "Random Artist",
             currentPlayback: 5000,

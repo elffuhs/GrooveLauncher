@@ -41,12 +41,11 @@
               </div>
               <div class="groove-list-view-item">
                 <p class="groove-list-view-item-title" data-i18n="settings.advanced.title">advanced</p>
-                <p class="groove-list-view-item-description" data-i18n="settings.advanced.description">package manager
-                  and other tweaks</p>
+                <p class="groove-list-view-item-description" data-i18n="settings.advanced.description">advanced options and tweaks</p>
               </div>
               <div class="groove-list-view-item">
                 <p class="groove-list-view-item-title" data-i18n="settings.about.title">about</p>
-                <p class="groove-list-view-item-description" data-i18n="settings.about.description">Groove Launcher</p>
+                <p class="groove-list-view-item-description" data-i18n="settings.about.description">GrooveLauncher2</p>
               </div>
             </div>
           </div>
@@ -381,15 +380,6 @@
         <div class="settings-page-2" id="advanced-tab">
           <div>
             <div class="group">
-              <p class="group-title" data-i18n="settings.advanced.package_manager.title_experimental">Package manager
-                (EXPERIMENTAL)</p>
-              <div class="metro-dropdown-menu" id="pm-chooser" selected="0">
-                <div class="metro-dropdown-option" data-i18n="settings.advanced.package_manager.system">System</div>
-                <div class="metro-dropdown-option" data-i18n="settings.advanced.package_manager.root">Root</div>
-                <div class="metro-dropdown-option" data-i18n="settings.advanced.package_manager.shizuku">Shizuku</div>
-              </div>
-            </div>
-            <div class="group">
               <p class="group-title" data-i18n="settings.advanced.debugging.title">Debugging</p>
               <div class="tile-selector" style="margin-bottom: 0px; display: none;">
                 <p data-i18n-init="common.actions.off">Off</p>
@@ -442,7 +432,7 @@
         <div class="settings-page-2" id="about-tab">
 
           <div class="scrollable article-f" style="transform-style: preserve-3d;">
-            <h1 id="about-app-name" data-i18n="settings.about.description">Groove Launcher</h1>
+            <h1 id="about-app-name" data-i18n="settings.about.description">GrooveLauncher2</h1>
             <h2 id="about-app-version" data-i18n="settings.about.version" data-i18n-params='{version: "Loading..."}'>
               Version: Loading...</h2>
             <h2 id="about-webview-version" style="margin-bottom: 20px;" data-i18n="settings.about.webview_version"
@@ -451,16 +441,13 @@
               <button class="metro-button" id="resetbtn" data-i18n="settings.about.reset_launcher"
                 style="margin-left: 0px;">Reset
                 Launcher</button>
-              <button class="metro-button" id="updatebutton" style="margin-right: 0px;"><span
-                  data-i18n-init="settings.about.check_updates" style="pointer-events: none;">Check Updates</span>
-                <img src="./../../assets/loader.png">
-              </button>
+              <button class="metro-button" id="fdroidbutton" style="margin-right: 0px;">View on F-Droid</button>
 
             </div>
             <div class="about-text">
               <!--<p data-i18n-init="readme.entry">
                 
-                <strong>Groove Launcher</strong> is a metro-styled launcher
+                <strong>GrooveLauncher2</strong> is a metro-styled launcher
                 designed for a customizable and sleek user experience. Users can
                 personalize their launcher by adjusting tile sizes, changing
                 tile positions, customizing the color theme, and setting their
@@ -493,7 +480,7 @@
 
               <p data-i18n-init="readme.paragraph_contributing_0">
                 Contributions are most welcome! Feel free to submit issues and
-                pull requests to help improve <strong>Groove Launcher</strong>.
+                pull requests to help improve <strong>GrooveLauncher2</strong>.
               </p>
 
               <ol>
@@ -510,7 +497,7 @@
               <p data-i18n-init="readme.paragraph_license">
                 This project is licensed under the MIT License - see the
                 <a
-                  href="javascript:Groove.openURL('https://github.com/groovelauncher/GrooveLauncher?tab=MIT-1-ov-file')">LICENSE</a>
+                  href="javascript:Groove.openURL('https://github.com/elffuhs/GrooveLauncher?tab=MIT-1-ov-file')">LICENSE</a>
                 file for details.
               </p>
 

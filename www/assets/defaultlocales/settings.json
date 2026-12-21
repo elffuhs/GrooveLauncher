@@ -56,7 +56,7 @@
   },
   "advanced": {
     "title": "Advanced",
-    "description": "package manager and other tweaks",
+    "description": "advanced options and tweaks",
     "debugging": {
       "title": "Debugging",
       "dump_apps": "Dump Installed Apps JSON"
@@ -66,42 +66,14 @@
       "backup": "Backup",
       "restore": "Restore"
     },
-    "package_manager": {
-      "title": "Package manager",
-      "title_experimental": "Package manager (EXPERIMENTAL)",
-      "system": "System",
-      "root": "Root",
-      "shizuku": "Shizuku"
-    },
     "double_tap_to_sleep": "Double tap to sleep",
     "alternative_wallpaper": "Alternative wallpaper placing",
     "force_rtl": "Force RTL layout"
   },
   "alerts": {
     "reset": {
-      "title": "Reset Groove Launcher?",
+      "title": "Reset GrooveLauncher2?",
       "message": "This will reset your launcher to its default settings. All customizations will be lost."
-    },
-    "root": {
-      "title": "Root Access Required",
-      "message": "Root access is required to perform this action. Please grant root access to continue."
-    },
-    "shizuku": {
-      "title": "Shizuku Permission Required",
-      "message": "Shizuku permission is required to perform this action. Please grant Shizuku permission to continue."
-    },
-    "update_available": {
-      "title": "Update Available!",
-      "message": "A new version <strong>({{version}})</strong> is available, sized at {{size}}. Would you like to download it?",
-      "message2": "A new version <strong>({{version}})</strong> is available. Would you like to download it?"
-    },
-    "update_check_failed": {
-      "title": "Update Check Failed!",
-      "message": "Unable to check for app updates. Please try again later."
-    },
-    "up_to_date": {
-      "title": "Up to Date!",
-      "message": "You have the grooviest version of Groove Launcher."
     },
     "font_read_error": {
       "title": "Unsupported file format",
@@ -122,11 +94,10 @@
   },
   "about": {
     "title": "About",
-    "description": "Groove Launcher",
+    "description": "GrooveLauncher2",
     "version": "Version: {{version}}",
     "webview_version": "WebView Version: {{version}}",
-    "reset_launcher": "Reset Launcher",
-    "check_updates": "Check Updates"
+    "reset_launcher": "Reset Launcher"
   },
   "apps": {
     "uninstall_app": "Uninstall App",

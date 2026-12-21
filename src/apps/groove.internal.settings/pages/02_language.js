@@ -12,7 +12,6 @@ updateLocaleInfo()
 window.addEventListener("localeChanged", () => {
     updateLocaleInfo()
 })
-if (!window.parent.BuildConfig.signed()) document.querySelector("#home-tab > div:nth-child(1) > div > div:nth-child(3)").style.display = "none"
 document.querySelector("#home-tab > div:nth-child(1) > div > div:nth-child(3)").addEventListener("flowClick", async () => {
     document.querySelector("body > div.innerAppPage:nth-child(5) > div.loader").style.display = "flex"
     const listView = document.querySelector("#language-tab > div.groove-list-view")

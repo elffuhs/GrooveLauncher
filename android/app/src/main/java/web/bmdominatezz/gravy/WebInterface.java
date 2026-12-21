@@ -25,9 +25,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Build;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
 import android.provider.ContactsContract;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
@@ -50,9 +47,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -61,8 +55,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-import rikka.shizuku.Shizuku;
-import rikka.shizuku.ShizukuBinderWrapper;
 import web.bmdominatezz.gravy.IconPack.IconPack;
 
 public class WebInterface {
@@ -115,7 +107,7 @@ public class WebInterface {
 
         // Now process each app
         for (ResolveInfo resolveInfo : mainActivity.webView.retrievedApps) {
-            if (!resolveInfo.activityInfo.packageName.equals("web.bmdominatezz.gravy") && !resolveInfo.activityInfo.packageName.equals("web.bmdominatezz.gravy.nightly")) {
+            if (!resolveInfo.activityInfo.packageName.equals(mainActivity.getPackageName())) {
                 JSONObject appInfo = new JSONObject();
                 String packageName = resolveInfo.activityInfo.packageName;
                 String packageNameWithIntent;
@@ -332,90 +324,18 @@ public class WebInterface {
 
     String TAG = "groovelauncher";
 
-    public boolean uninstallAppWithShizuku(String packageName) {
-        String command = "su pm uninstall " + packageName;
-        Log.d(TAG, "Uninstall command: " + command);
-        try {
-            ShizukuBinderWrapper binder = new ShizukuBinderWrapper(Shizuku.getBinder());
-            binder.transact(IBinder.FIRST_CALL_TRANSACTION, Parcel.obtain(), Parcel.obtain(), 0);
-            Process process = Runtime.getRuntime().exec(command);
-
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                Log.d(TAG, "Command output: " + line);
-            }
-
-            int exitCode = process.waitFor();
-            Log.d(TAG, "Command exit code: " + exitCode);
-        } catch (RemoteException | IOException | InterruptedException e) {
-            Log.e(TAG, "Error executing uninstall command", e);
-        }
-        return true;
-    }
-
-    public boolean uninstallAppWithRoot(String packageName) {
-        try {
-            // Run the uninstall command as root
-            Process process = Runtime.getRuntime().exec(new String[]{"pm uninstall " + packageName});
-
-            // Optional: read output if you need to handle success or failure
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            StringBuilder output = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                output.append(line);
-            }
-            reader.close();
-
-            // Wait for the process to finish
-            process.waitFor();
-
-            // Check for success (exit code 0 means success)
-            if (process.exitValue() == 0) {
-                Log.d("RootUninstall", "Uninstall successful for " + packageName);
-                return true;
-            } else {
-                Log.e("RootUninstall", "Uninstall failed for " + packageName);
-            }
-
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-            Log.e("RootUninstall", "Error executing root command: " + e.getMessage());
-        }
-        return false;
-    }
-
     @JavascriptInterface
     public boolean uninstallApp(String packageNameWithIntent) {
         String packageName = packageNameWithIntent;
         if (packageNameWithIntent.contains("/")) {
             packageName = packageNameWithIntent.split("/", 2)[0];
         }
-        return uninstallApp(packageName, 0);
-    }
-
-    @JavascriptInterface
-    public boolean uninstallApp(String packageNameWithIntent, int packageManagerProvider) {
-        String packageName = packageNameWithIntent;
-        if (packageNameWithIntent.contains("/")) {
-            packageName = packageNameWithIntent.split("/", 2)[0];
-        }
-        Log.d("groovelaauncher", "uninstallApp pm provider: " + packageManagerProvider);
-        switch (packageManagerProvider) {
-            case 0:
-                Intent appIntent = mainActivity.packageManager.getLaunchIntentForPackage(packageName);
-                Intent intent = new Intent(Intent.ACTION_DELETE);
-                intent.setData(Uri.parse("package:" + packageName));
-                if (appIntent != null) {
-                    mainActivity.startActivity(intent);
-                    return true;
-                }
-                return false;
-            case 1:
-                return uninstallAppWithRoot(packageName);
-            case 2:
-                return uninstallAppWithShizuku(packageName);
+        Intent appIntent = mainActivity.packageManager.getLaunchIntentForPackage(packageName);
+        Intent intent = new Intent(Intent.ACTION_DELETE);
+        intent.setData(Uri.parse("package:" + packageName));
+        if (appIntent != null) {
+            mainActivity.startActivity(intent);
+            return true;
         }
         return false;
     }
@@ -563,7 +483,7 @@ public class WebInterface {
 
     @JavascriptInterface
     public void searchStore(String appName) {
-        Uri uri = Uri.parse("market://search?q=" + appName);
+        Uri uri = Uri.parse("https://f-droid.org/search?q=" + Uri.encode(appName));
         Intent intent = new Intent(Intent.ACTION_VIEW, uri);
         if (intent.resolveActivity(mainActivity.packageManager) != null) {
             mainActivity.startActivity(intent);
@@ -625,39 +545,6 @@ public class WebInterface {
             // Fallback for older Android versions
             System.out.println("API level is lower than 26. WebView version not directly accessible.");
             return "Unknown";
-        }
-    }
-
-    @JavascriptInterface
-    public boolean isShizukuAvailable() {
-        // Check if Shizuku service is available (Shizuku is running on the device)
-        if (!Shizuku.pingBinder()) {
-            // Shizuku is not available
-            return false;
-        }
-        // Check if the app has permission to use Shizuku
-        if (Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
-            // Request Shizuku permission
-            int shizukuRequestCode = 1234;
-            Shizuku.requestPermission(shizukuRequestCode);
-            return false;
-        }
-        // Shizuku is available and permission is granted
-        return true;
-    }
-
-    @JavascriptInterface
-    public boolean isDeviceRooted() {
-        try {
-            // Try executing 'su' command to check for root access
-            Process process = Runtime.getRuntime().exec("su");
-            // Wait for the process to complete
-            process.waitFor();
-            // If the exit value is 0, root access is available
-            return (process.exitValue() == 0);
-        } catch (Exception e) {
-            // Root access denied or unavailable
-            return false;
         }
     }
 
@@ -1084,16 +971,6 @@ public class WebInterface {
             mainActivity.iconPackPerApp.put(appPackageName, iconPackPackageName);
         }
         Log.d("GrooveLauncher", "Applied icon pack " + iconPackPackageName + " for app " + appPackageName);
-    }
-
-    @JavascriptInterface
-    public String getLastLogs() {
-        if (mainActivity.logcatReader != null) {
-            java.util.List<String> logs = mainActivity.logcatReader.getLastLogs();
-            org.json.JSONArray arr = new org.json.JSONArray(logs);
-            return arr.toString();
-        }
-        return "[]";
     }
 
     @JavascriptInterface

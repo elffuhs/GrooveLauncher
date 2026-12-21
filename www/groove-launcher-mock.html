@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Groove Launcher</title>
+    <title>GrooveLauncher2</title>
     <link rel="icon" type="image/x-icon" href="./assets/logo-w@.5.svg">
     <link rel="stylesheet" href="dist/styles.css">
     <style>
@@ -123,13 +123,7 @@
             throw e;
 
         }
-        if (!window["OffscreenCanvas"]) throwError(new Error("WebView is too old!"), true, {
-            title: "update webview", action: () => {
-                alert("hey")
-                const url = "https://www.apkmirror.com/apk/google-inc/android-system-webview/"
-                if (window["Groove"]) Groove.openURL(url); else window.open(url, "_blank")
-            }
-        })
+        if (!window["OffscreenCanvas"]) throwError(new Error("WebView is too old!"), true)
     </script>
     <script>const GrooveMockInstance = true</script>
     <script src="dist/mock.js"></script>

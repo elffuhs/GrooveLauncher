@@ -26,18 +26,18 @@ function draw(args) {
         `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;">C</p>`
     ));
     tileFeed.addTile(tileFeed.Tile(
-        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(https://picsum.photos/200?${Math.random() * 100})`));
+        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(./assets/metrocult.jpg)`));
     tileFeed.addTile(tileFeed.Tile(
-        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(https://picsum.photos/200?${Math.random() * 100})`
+        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(./assets/metrocult.jpg)`
     ));
     tileFeed.addTile(tileFeed.Tile(
-        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(https://picsum.photos/200?${Math.random() * 100})`
+        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(./assets/metrocult.jpg)`
     ));
     tileFeed.addTile(tileFeed.Tile(
-        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(https://picsum.photos/200?${Math.random() * 100})`
+        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(./assets/metrocult.jpg)`
     ));
     tileFeed.addTile(tileFeed.Tile(
-        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(https://picsum.photos/200?${Math.random() * 100})`
+        `<p class="show-m show-w" style="margin: 0px; font-size: 60px; font-weight: 200; text-align: center;"></p>`, `url(./assets/metrocult.jpg)`
     ));
 
     return tileFeed;

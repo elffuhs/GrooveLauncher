@@ -119,19 +119,12 @@ setup.welcome_back = updatedApp
 setup.update_wizard = updatedApp && localStorage["lastVersion"] != Groove.getAppVersion()
 setup.pick_accent = !!!localStorage["accentColor"]
 setup.accessibility = !!!localStorage["theme"] && !!!localStorage["UIScale"]
-setup.whats_new = !Groove.getAppVersion().includes("nightly") || BuildConfig["CHANGELOG"]
+setup.whats_new = false
 setup.permissions = !allPermissions.some(e => !Groove.checkPermission(e))
 
 if (updatedApp) {
     document.querySelector("#page-welcome > div.setup-body > h1").innerText = "Welcome back"
     document.querySelector("#page-welcome > div.setup-body > p:nth-child(3)").innerText = "Let’s check a few details to enhance your updated experience."
-}
-if ((Groove.getWebViewVersion().includes("chrome") || Groove.getAppVersion().includes("nightly")) && BuildConfig["CHANGELOG"] && setup.whats_new) {
-    try {
-        document.querySelector("#page-readme ul").innerHTML = BuildConfig["CHANGELOG"]().split("{NEWLINE}").map(e => `<li>${e}</li>`).join("")
-    } catch (error) {
-        setup.whats_new = false
-    }
 }
 var history = []
 history.push(0)
@@ -163,11 +156,7 @@ document.querySelector("#page-wizard button.right-btn").addEventListener("flowCl
     setTimeout(() => {
         const loader = document.getElementById("update-loader");
 
-        try {
-            updateScript()
-        } catch (error) {
-
-        }
+        updateScript()
         localStorage.setItem("lastVersion", Groove.getAppVersion())
 
         loader.classList.add("finished");
@@ -463,83 +452,12 @@ function finishLocale() {
         }, 500);
     }, 2000);
 }
-if (firstWelcome && localStorage["welcomeLocalesDownloaded"] != "true") {
-    //document.querySelector("#loader").classList.add("first-welcome")
-    //document.body.classList.add("animate-intro")
-
-    const systemLocale = Groove.getSystemLocale().replaceAll("_", "-");
-    var localesFinished = false
-    var localeProceed = true
-    setTimeout(async () => {
-        if (!BuildConfig.signed()) {
-            updateLoaderText("")
-            finishLocale()
-            return;
-        }
-        updateLoaderText("Querying locales...")
-        var userLocales = {}
-        if (!localeProceed) return
-        userLocales = (await i18n.getAvailableLocales()).userLocales
-        if (!localeProceed) return
-        if (!Object.keys(userLocales).length) {
-            //error locales oculdnt be fetched
-            updateLoaderText("Error: Locales couldn't be fetched.")
-            finishLocale()
-            return;
-        }
-        if (!localeProceed) return
-        var foundLocale = Object.entries(userLocales).filter(e =>
-            e[1].language.androidCode.replaceAll("_", "-") == systemLocale || e[1].language.id.replaceAll("_", "-") == systemLocale || e[1].language.locale.replaceAll("_", "-") == systemLocale
-        )
-        if (!foundLocale.length) {
-            updateLoaderText("Error: System locale not found.")
-            finishLocale()
-            return;
-        } else {
-            foundLocale = foundLocale[0][1].languageId
-        }
-        if (!localeProceed) return
-        updateLoaderText("Downloading locales...")
-        i18n.setLocale(foundLocale, (progress) => {
-            switch (progress.status) {
-                case 'downloading':
-                    //show total progress => progress.totalProgress
-                    updateLoaderText(`Downloading locales... ${progress.totalProgress}%`)
-                    break;
-                case 'error':
-                    //no error code
-                    updateLoaderText("Error: Locales couldn't be downloaded.")
-                    break;
-                case 'complete':
-                    //locales downloaded
-                    localesFinished = true
-                    updateLoaderText("Locales downloaded.")
-                    localStorage["welcomeLocalesDownloaded"] = "true"
-                    finishLocale()
-                    break;
-            }
-        });
-
-    }, 750);
-    setTimeout(() => {
-        if (!localesFinished) {
-            localeProceed = false
-            updateLoaderText("Timeout: Proceeding with default locale...")
-            finishLocale()
-        }
-    }, 15000);
-
-
-
-} else {
-    document.querySelector("#loader").classList.add("finished")
-    setTimeout(() => {
-        document.querySelector("#loader").remove()
-        startFlipping()
-        document.body.classList.add("animate-intro")
-    }, 500);
-
-}
+document.querySelector("#loader").classList.add("finished")
+setTimeout(() => {
+    document.querySelector("#loader")?.remove()
+    startFlipping()
+    document.body.classList.add("animate-intro")
+}, 500);
 document.querySelectorAll("div.permission-group").forEach((e, index) => {
     console.log(index)
     function interval() {

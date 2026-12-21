@@ -26,7 +26,6 @@ import { normalize } from 'normalize-diacritics-es';
 import liveTileManager from "./scripts/liveTileManager.js";
 import { grooveThemes } from "./scripts/GrooveProperties.js";
 import applyOverscroll from "./scripts/overscrollFramework.js";
-import { } from "./scripts/updateManager.js"
 import StyleManager from "./scripts/styleManager.js";
 const styleManagerInstance = new StyleManager()
 window.styleManagerInstance = styleManagerInstance
@@ -248,7 +247,6 @@ startUpSequence([
             }
         }
         if (localStorage.getItem("textDirection") == "rtl" || localStorage.getItem("forceRTL") == "true") GrooveBoard.backendMethods.setTextDirection("rtl", true);
-        //if (!!localStorage.getItem("packageManagerProvider")) GrooveBoard.backendMethods.packageManagerProvider.set(Number(localStorage.getItem("packageManagerProvider")), true)
         next()
     },
     (next) => {
@@ -338,9 +336,6 @@ startUpSequence([
     }
 )
 
-
-
-//GrooveBoard.alert("CAK", BuildConfig.CAK())
 
 
 window.liveTileManager = liveTileManager

@@ -276,19 +276,7 @@ const boardMethods = {
       Groove.launchAppInfo(packageName)
     }
     entries[window.i18n.t("common.app_menu.uninstall")] = () => {
-      if (GrooveBoard.backendMethods.packageManagerProvider.get() == 0) {
-        Groove.uninstallApp(packageName, 0);
-      } else {
-        parent.GrooveBoard.alert(
-          window.i18n.t("common.alerts.uninstall.title"),
-          window.i18n.t("common.alerts.uninstall.message"),
-          [{
-            title: window.i18n.t("common.actions.yes"), style: "default", inline: true, action: () => {
-              Groove.uninstallApp(packageName, GrooveBoard.backendMethods.packageManagerProvider.get());
-            }
-          }, { title: window.i18n.t("common.actions.no"), style: "default", inline: true, action: () => { } }]
-        );
-      }
+      Groove.uninstallApp(packageName);
     }
     const el = GrooveElements.wAppMenu(packageName, entries);
     el.fullHeight = 219
@@ -844,15 +832,6 @@ const backendMethods = {
       return;
     }
     if (!doNotSave) localStorage.setItem("textDirection", direction)
-  },
-  packageManagerProvider: {
-    set: (id, doNotSave = false) => {
-      id = (id == 0 || id == 1 || id == 2) ? id : 0
-      if (!doNotSave) localStorage.setItem("packageManagerProvider", id)
-    },
-    get: () => {
-      return (!localStorage["packageManagerProvider"] || localStorage["packageManagerProvider"] == "0") ? 0 : localStorage["packageManagerProvider"] == "1" ? 1 : 2
-    }
   },
   homeConfiguration: {
     save: () => {

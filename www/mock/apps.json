@@ -2,8 +2,8 @@
     "apps": [
         {
             "uid": 1,
-            "packageName": "web.bmdominatezz.gravy",
-            "label": "Groove Launcher",
+            "packageName": "org.groovelauncher2",
+            "label": "GrooveLauncher2",
             "type": 1
         },
         {
@@ -68,8 +68,8 @@
         },
         {
             "uid": 10100,
-            "packageName": "com.android.vending",
-            "label": "Google Play Store",
+            "packageName": "org.fdroid.fdroid",
+            "label": "F-Droid",
             "type": 0
         },
         {

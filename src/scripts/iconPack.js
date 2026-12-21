@@ -194,7 +194,7 @@ const iconPackConverter = [
     //STORE
     {
         "apps": [
-            "com.android.vending"
+            "org.fdroid.fdroid"
         ],
         "icon": "store2"
     },

@@ -1,6 +1,6 @@
 # F-Droid
 
-This document describes how Groove Launcher can be built and published on [F-Droid](https://f-droid.org). The app is FOSS (MIT license) and all of its dependencies are open source, so it can be rebuilt from source by the F-Droid build server and signed with the F-Droid key.
+This document describes how GrooveLauncher2 can be built and published on [F-Droid](https://f-droid.org). The app is FOSS (MIT license) and all of its dependencies are open source, so it can be rebuilt from source by the F-Droid build server and signed with the F-Droid key.
 
 ## Building from source (no npm required)
 
@@ -42,12 +42,12 @@ For the F-Droid metadata (fdroiddata) repository, the maintainer can use:
 Categories:
   - Launcher
 License: MIT
-Name: Groove Launcher
+Name: GrooveLauncher2
 Summary: A groovy personalized home screen experience for Android
 Author: Berkay Tumal
 RepoType: git
 Repo: https://github.com/elffuhs/GrooveLauncher.git
-AutoName: Groove Launcher
+AutoName: GrooveLauncher2
 AutoVersion: Version
 VersionName: 0.7.0-beta
 VersionCode: 70
